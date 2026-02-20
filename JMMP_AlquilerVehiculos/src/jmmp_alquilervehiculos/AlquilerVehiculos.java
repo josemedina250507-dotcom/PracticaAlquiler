@@ -47,14 +47,12 @@ public class AlquilerVehiculos {
            case 1: 
                getCliente();
                
-               break;
-               
                
            
            
            
                
-               
+               10476504  
        }
      
     
@@ -208,7 +206,7 @@ public class AlquilerVehiculos {
         ES.escribirLn("\t0. Salir");
     }
     
-    
+   
 }
         
 

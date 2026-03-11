@@ -16,29 +16,35 @@ public class Vehiculo {
     private String modelo;
     private int cilindrada;
     private boolean disponible;
-    
-    
-    //CONSTRUCTORES
+    private boolean baja;
 
-    public Vehiculo(String matricula, String marca, String modelo, int cilindrada, boolean disponible) 
-    {
+    //CONSTRUCTORES
+    public Vehiculo(String matricula, String marca, String modelo, int cilindrada) {
         this.matricula = matricula;
         this.marca = marca;
         this.modelo = modelo;
         this.cilindrada = cilindrada;
         this.disponible = true;
-           
-    }
-    
-     public Vehiculo(Vehiculo otroVehiculo)
-    {
-        this.matricula = otroVehiculo.matricula;
-        this.marca= otroVehiculo.marca;
-        this.modelo = otroVehiculo.modelo;
-        this.cilindrada = otroVehiculo.cilindrada;
-        this.disponible = otroVehiculo.disponible;
+        this.baja = false;
     }
 
+    public Vehiculo(Vehiculo Vcopia) {
+        this.matricula = Vcopia.matricula;
+        this.marca = Vcopia.marca;
+        this.modelo = Vcopia.modelo;
+        this.cilindrada = Vcopia.cilindrada;
+        this.disponible = Vcopia.disponible;
+        this.baja = Vcopia.baja;
+    }
+
+    //GETTER AND SETTER
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
 
     public String getMatricula() {
         return matricula;
@@ -56,33 +62,26 @@ public class Vehiculo {
         return cilindrada;
     }
 
-    public boolean getDisponible() {
-        return disponible;
-    }
-    public boolean isDisponible()
-    {
-        return disponible;
+    public boolean isBaja() {
+        return baja;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public void setBaja(boolean baja) {
+        this.baja = baja;
     }
-    
-    
 
+    //TOSTRING
     @Override
     public String toString() {
-        return "\n Matricula: " + matricula + 
-                "\n marca: " + marca + 
-                "\n modelo: " + modelo + 
-                "\n cilindrada: " + cilindrada + 
-                "\n disponible: " + disponible;
+        StringBuilder sb = new StringBuilder();
+        sb.append("\nMatricula: ").append(matricula);
+        sb.append("\nMarca: ").append(marca);
+        sb.append("\nModelo: ").append(modelo);
+        sb.append("\nCilindrada: ").append(cilindrada);
+        sb.append("\nDisponible: ").append(disponible ? "Si" : "No");
+        sb.append("\nBaja: ").append(baja ? "Si" : "No");
+        return sb.toString();
     }
-    
-    
-    
-    
-    
     
     
 }

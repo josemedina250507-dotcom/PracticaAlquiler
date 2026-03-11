@@ -18,6 +18,7 @@ public class Cliente {
     private String localidad;
     private int CodigoPostal;
     private boolean borrarCliente;
+    private boolean  baja;
     
     //CONSTRUCTOR
 
@@ -62,23 +63,38 @@ public class Cliente {
     public void setDni(String dni) {
         this.dni = dni;
     }
-    
-    
 
-    @Override
-    public String toString() {
-        return "\n DNI: " + dni +  
-               "\n Nombre: " + nombre + 
-               "\n Direccion: " + direccion + 
-               "\n Localidad: " + localidad + 
-               "\n CodigoPostal: " + CodigoPostal ;
+    public boolean isBorrarCliente() {
+        return borrarCliente;
+    }
+
+    public void setBorrarCliente(boolean borrarCliente) {
+        this.borrarCliente = borrarCliente;
+    }
+
+    public boolean isBaja() {
+        return baja;
+    }
+
+    public void setBaja(boolean baja) {
+        this.baja = baja;
     }
     
     
     
     
-    
-    
-    
-    
+
+   @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Cliente:\n");
+        sb.append("DNI: ").append(dni);
+        sb.append("\nNombre: ").append(nombre);
+        sb.append("\nDireccion: ").append(direccion);
+        sb.append("\nLocalidad: ").append(localidad);
+        sb.append("\nCodigoPostal: ").append(CodigoPostal);
+        sb.append("\nBaja: ").append(baja ? "Si" : "No");
+        return sb.toString();
+        
+}
 }

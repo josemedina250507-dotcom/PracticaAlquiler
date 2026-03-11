@@ -150,5 +150,11 @@ public class ES
     {
         System.out.print( _cadena );
     }
+
+    public static boolean escribirArchivo(String alquileres_AJBMtxt, String datos, boolean b) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
     
 }
+
+
